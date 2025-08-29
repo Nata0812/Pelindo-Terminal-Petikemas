@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Layanan Interaktif - Terminal Petikemas Sorong</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; background:#0d1b2a; color:#fff; }
+header { background:#1b263b; padding:50px 20px; text-align:center; color:#ffd700; }
+header h1 { font-size:36px; }
+nav { display:flex; justify-content:center; gap:20px; background:#0d1b2a; padding:10px 0; }
+nav a { color:#ffd700; text-decoration:none; font-weight:bold; transition:0.3s; }
+nav a:hover { color:#ffea00; transform:scale(1.05); }
+.container { max-width:1200px; margin:40px auto; padding:0 20px; }
+.section-title { text-align:center; font-size:32px; color:#ffd700; margin-bottom:30px; }
+
+/* Grid Layanan */
+.grid { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+.card { background: rgba(255,255,255,0.05); border-radius:10px; padding:20px; width:250px; text-align:center; transition: transform 0.3s, box-shadow 0.3s; cursor:pointer; }
+.card:hover { transform:scale(1.05); box-shadow:0 10px 20px rgba(0,0,0,0.5); }
+.card img { width:80px; margin-bottom:15px; }
+.card h3 { color:#ffd700; margin-bottom:10px; }
+.card p { font-size:14px; line-height:1.4; }
+
+/* Modal */
+.modal { display:none; position:fixed; z-index:100; left:0; top:0; width:100%; height:100%; overflow:auto; background-color:rgba(0,0,0,0.7); }
+.modal-content { background:#1b263b; margin:10% auto; padding:20px; border-radius:10px; width:90%; max-width:500px; text-align:center; color:#ffd700; }
+.close { color:#ffd700; float:right; font-size:28px; cursor:pointer; }
+.close:hover { color:#ffea00; }
+.modal-content h2 { margin-bottom:10px; }
+.modal-content p { font-size:14px; line-height:1.5; }
+
+/* Footer */
+footer { background:#0d1b2a; text-align:center; padding:30px 20px; color:#ffd700; margin-top:40px; }
+footer a { color:#ffd700; text-decoration:none; margin:0 10px; transition:0.3s; }
+footer a:hover { color:#ffea00; }
+@media(max-width:768px){ .grid { flex-direction:column; align-items:center; } }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Layanan Terminal Petikemas Sorong</h1>
+</header>
+
+<nav>
+    <a href="Index.html">Beranda</a>
+    <a href="Tentang.html">Tentang Kami</a>
+    <a href="Berita.html">Berita</a>
+    <a href="Kontak.html">Kontak</a>
+</nav>
+
+<main class="container">
+    <h2 class="section-title">Layanan Kami</h2>
+    <div class="grid">
+        <div class="card" data-title="Penerimaan Petikemas" data-desc="Layanan penerimaan petikemas dari kapal ke area penumpukan dengan sistem efisien. Dokumen yang diperlukan: surat permohonan, dokumen barang, dan jadwal kedatangan.">
+            <img src="penerimaan.png" alt="Penerimaan">
+            <h3>Penerimaan Petikemas</h3>
+            <p>Terima petikemas dari kapal ke terminal dengan cepat.</p>
+        </div>
+        <div class="card" data-title="Pengeluaran Petikemas" data-desc="Layanan pengeluaran petikemas ke kendaraan pengangkut. Pastikan Job Order telah dibuat melalui aplikasi dan dokumen diverifikasi.">
+            <img src="pengeluaran.png" alt="Pengeluaran">
+            <h3>Pengeluaran Petikemas</h3>
+            <p>Keluarkan petikemas ke kendaraan pengangkut dengan aman.</p>
+        </div>
+        <div class="card" data-title="Pemuatan Petikemas" data-desc="Memuat petikemas ke kapal sesuai jadwal dan prosedur. Koordinasi dengan pihak kapal dan pihak logistik untuk kelancaran proses.">
+            <img src="pemuatan.png" alt="Pemuatan">
+            <h3>Pemuatan Petikemas</h3>
+            <p>Memuat petikemas ke kapal dengan aman dan tepat waktu.</p>
+        </div>
+        <div class="card" data-title="Pembongkaran Petikemas" data-desc="Membongkar petikemas dari kapal ke area penumpukan. Proses aman dengan koordinasi penuh dari tim operasional.">
+            <img src="pembongkaran.png" alt="Pembongkaran">
+            <h3>Pembongkaran Petikemas</h3>
+            <p>Membongkar petikemas dari kapal ke terminal dengan aman.</p>
+        </div>
+    </div>
+</main>
+
+<!-- Modal -->
+<div id="serviceModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesc"></p>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 Terminal Petikemas Sorong. Semua Hak Dilindungi.<br>
+</footer>
+
+<script>
+// Modal Interaktif
+const modal = document.getElementById("serviceModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalDesc = document.getElementById("modalDesc");
+const closeBtn = document.querySelector(".close");
+
+document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => {
+        modalTitle.textContent = card.dataset.title;
+        modalDesc.textContent = card.dataset.desc;
+        modal.style.display = "block";
+    });
+});
+
+closeBtn.onclick = () => { modal.style.display = "none"; }
+window.onclick = e => { if(e.target == modal) modal.style.display = "none"; }
+</script>
+
+</body>
+</html>

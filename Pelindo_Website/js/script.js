@@ -1,0 +1,1 @@
+console.log("Website Pelindo TPS Sorong aktif!");

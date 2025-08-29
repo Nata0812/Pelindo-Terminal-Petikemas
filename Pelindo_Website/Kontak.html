@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontak - Terminal Petikemas Sorong</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; background:#fff; color:#0d1b2a; overflow-x:hidden; }
+header { background:#1b263b; padding:50px 20px; text-align:center; color:#ffd700; }
+header h1 { font-size:36px; animation:fadeInDown 1s ease; }
+@keyframes fadeInDown { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+
+nav { display:flex; justify-content:center; gap:20px; background:#0d1b2a; padding:10px 0; }
+nav a { color:#ffd700; text-decoration:none; font-weight:bold; transition:0.3s; }
+nav a:hover { color:#ffea00; transform:scale(1.05); }
+
+.container { max-width:1200px; margin:40px auto; padding:0 20px; }
+.section-title { text-align:center; font-size:32px; color:#1b263b; margin-bottom:30px; }
+
+/* Grid Kontak */
+.contact-grid { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+.contact-box { background:#e8f0ff; border-radius:10px; padding:20px; flex:1 1 300px; min-width:280px; text-align:center; transition: transform 0.3s, box-shadow 0.3s, background 0.3s; opacity:0; }
+.contact-box.visible { opacity:1; transform:translateY(0); transition: all 0.8s ease; }
+.contact-box:hover { transform:scale(1.03); box-shadow:0 10px 20px rgba(0,0,0,0.2); background:#d0e4ff; }
+.contact-box h3 { color:#1b263b; margin-bottom:10px; display:flex; align-items:center; justify-content:center; gap:8px; }
+.contact-box p { margin:5px 0; font-size:14px; color:#0d1b2a; }
+
+/* Form Kontak */
+.contact-form { background:#e8f0ff; border-radius:10px; padding:20px; max-width:600px; margin:40px auto; opacity:0; transform:translateY(20px); transition: all 0.8s ease; }
+.contact-form.visible { opacity:1; transform:translateY(0); }
+.contact-form input, .contact-form textarea { width:100%; padding:10px; margin:10px 0; border-radius:5px; border:1px solid #1b263b; font-size:14px; transition:0.3s; }
+.contact-form input:focus, .contact-form textarea:focus { border-color:#ffd700; outline:none; }
+.contact-form button { background:#1b263b; color:#ffd700; padding:10px 20px; border:none; border-radius:5px; cursor:pointer; font-weight:bold; transition:0.3s; }
+.contact-form button:hover { background:#0d1b2a; color:#ffea00; transform:scale(1.05); }
+
+/* Pesan sukses */
+#successMsg { display:none; background:#d0ffd8; color:#0a6b0a; padding:10px; border-radius:5px; margin:10px 0; text-align:center; font-weight:bold; }
+
+/* Peta */
+.map { width:100%; height:300px; border-radius:10px; overflow:hidden; margin-top:30px; animation:fadeIn 1s ease; }
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+/* Footer */
+footer { background:#1b263b; text-align:center; padding:30px 20px; color:#ffd700; margin-top:40px; }
+footer a { color:#ffd700; text-decoration:none; margin:0 10px; transition:0.3s; }
+footer a:hover { color:#ffea00; }
+
+@media(max-width:768px){ .contact-grid { flex-direction:column; align-items:center; } }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Kontak Terminal Petikemas Sorong</h1>
+</header>
+
+<nav>
+    <a href="index.html">Beranda</a>
+    <a href="tentang.html">Tentang Kami</a>
+    <a href="layanan.html">Layanan</a>
+    <a href="berita.html">Berita</a>
+</nav>
+
+<main class="container">
+    <h2 class="section-title">Hubungi Kami</h2>
+    
+    <!-- Kotak Info Kontak dengan Ikon -->
+    <div class="contact-grid">
+        <div class="contact-box">
+            <h3>📍 Alamat</h3>
+            <p>Jl. Ahmad Yani No.13, Klakublik, Distrik Sorong, Kota Sorong</p>
+        </div>
+        <div class="contact-box">
+            <h3>📞 Telepon</h3>
+            <p>+62 951 1234 567</p>
+        </div>
+        <div class="contact-box">
+            <h3>✉️ Email</h3>
+            <p>info@terminalpetikemassorong.id</p>
+        </div>
+    </div>
+
+    <!-- Form Kontak -->
+    <div class="contact-form">
+        <div id="successMsg">Pesan Anda berhasil dikirim!</div>
+        <input type="text" id="name" placeholder="Nama Lengkap" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="text" id="subject" placeholder="Subjek" required>
+        <textarea id="message" placeholder="Pesan Anda" rows="5" required></textarea>
+        <button id="sendBtn" type="submit">Kirim Pesan</button>
+    </div>
+
+    <!-- Peta -->
+    <div class="map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.537091257504!2d131.25220037543324!3d-0.8670065352965711!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2d6a4e6d25f6d0f1%3A0x123456789abcdef0!2sTerminal%20Petikemas%20Sorong!5e0!3m2!1sid!2sid!4v1693340000000!5m2!1sid!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+</main>
+
+<footer>
+    &copy; 2025 Terminal Petikemas Sorong. Semua Hak Dilindungi.<br>
+</footer>
+
+<script>
+// Efek scroll animasi
+const boxes = document.querySelectorAll('.contact-box');
+const form = document.querySelector('.contact-form');
+
+window.addEventListener('scroll', () => {
+    boxes.forEach(box => {
+        const rect = box.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 50) box.classList.add('visible');
+    });
+    const rectForm = form.getBoundingClientRect();
+    if(rectForm.top < window.innerHeight - 50) form.classList.add('visible');
+});
+
+// Validasi Form & Pesan Sukses
+document.getElementById('sendBtn').addEventListener('click', (e)=>{
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if(name && email && subject && message){
+        document.getElementById('successMsg').style.display = 'block';
+        // Kosongkan form
+        document.getElementById('name').value='';
+        document.getElementById('email').value='';
+        document.getElementById('subject').value='';
+        document.getElementById('message').value='';
+        setTimeout(()=>{document.getElementById('successMsg').style.display='none';}, 4000);
+    } else {
+        alert('Mohon isi semua kolom!');
+    }
+});
+</script>
+
+</body>
+</html>
